@@ -27,6 +27,11 @@
   font-size: $font-size-small;
 }
 
+.content__archive summary {
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
 @media (max-width: 480px) {
   .content__portrait {
     float: none;

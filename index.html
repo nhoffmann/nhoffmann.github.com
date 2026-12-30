@@ -15,7 +15,6 @@ title: Niels Hoffmann
 
   {% assign projects = site.projects | sort: "order" %}
   {% for project in projects %}
-    {% if project.archived %}{% continue %}{% endif %}
     <article class="project">
       <h3 class="project__title">
         {{ project.title }}
@@ -29,7 +28,7 @@ title: Niels Hoffmann
             <img class="video__poster" src="{{site.baseurl}}/assets/{{project.video_poster}}" width="300" height="169" alt="">
             <span class="video__controls" aria-hidden="true"><span class="video__play"></span><span class="video__bar"><span class="video__time">{{project.video_duration}}</span></span></span>
           </a>
-          <small class="video__note">Playing loads the video from Vimeo. <a href="/datenschutz/">Privacy</a></small>
+          <small class="video__note">Playing loads the video from Vimeo. <a href="/privacy/">Privacy</a></small>
         {% endif %}
       </div>
       <ul class="project__facts">
@@ -51,18 +50,6 @@ title: Niels Hoffmann
       {% endif %}
     </article>
   {% endfor %}
-
-  <h3>Archive</h3>
-  <ul class="content__link-list">
-  {% for project in projects %}
-    {% if project.archived %}
-    <li class="content__link-list-element">
-      <span class="content__date">{{ project.date | date: "%b %Y" }}</span>
-      <strong>{{ project.title }}</strong>: {{ project.summary }}
-    </li>
-    {% endif %}
-  {% endfor %}
-  </ul>
 </section>
 
 <section class="content__section" id="posts">
@@ -79,7 +66,8 @@ title: Niels Hoffmann
   {% endfor %}
   </ul>
 
-  <h3>Archive</h3>
+  <details class="content__archive">
+  <summary>Older posts</summary>
   <ul class="content__link-list">
   {% for post in site.posts %}
     {% assign year = post.date | date: "%Y" | plus: 0 %}
@@ -91,6 +79,7 @@ title: Niels Hoffmann
     {% endif %}
   {% endfor %}
   </ul>
+  </details>
 </section>
 
 <section class="content__section" id="contact">
