@@ -5,16 +5,17 @@ title: Niels Hoffmann
 
 <section class="content__section" id="home">
   <img class="content__portrait" src="{{site.baseurl}}/assets/2020_Portrait.jpg" width="250px" alt="Niels Hoffmann" />
-  <p>Hi there! My name is Niels Hoffmann. I am a software engineer.</p>
-  <p>I cofounded <a href="https://askhelmut.com">ASK HELMUT</a>, the curated event discovery platform and am a founding member of digital toy builders <a href="http://yatatoy.com">YATATOY</a> and many other things which you can read about in <a href="{{site.baseurl}}/assets/Niels_Hoffmann_CV.pdf">my CV</a>.</p>
-  <p> I like to break down complex problems into understandable units to create high quality software with a focus on clean and maintainable code. My experience has taught me that knowledge sharing through pair programming and code reviews, automation and continuous integration are half the way to building and running successful development teams. The rest of the way are building great relationships, integrity and not shying away from hard conversations.</p>
-  <p>When I am not doing things in front of a computer, I like to go sailing and play science fiction infused Krautrock with <a href="https://einseinseins.bandcamp.com">Einseinseins</a>.</p>
+  <p>Hi there! My name is Niels Hoffmann. I'm an engineering leader and entrepreneur. I've founded a company and led engineering teams, from startups to a large media company. You can read about the details in <a href="{{site.baseurl}}/assets/Niels_Hoffmann_CV.pdf">my CV</a>.</p>
+  <p>Servant leadership is how I work: build a culture of openness and trust, listen, be candid, and help people grow. I'm all in on AI tooling and agentic engineering, and good engineering makes it even more powerful: clear specs, solid tests and people who own the result.</p>
+  <p>When I am not doing things in front of a computer, I volunteer as a live sound engineer and help organise concerts for independent artists and venues.</p>
 </section>
 
 <section class="content__section" id="projects">
   <h2>Projects</h2>
 
-  {% for project in site.projects reversed %}
+  {% assign projects = site.projects | sort: "order" %}
+  {% for project in projects %}
+    {% if project.archived %}{% continue %}{% endif %}
     <article class="project">
       <h3 class="project__title">
         {{ project.title }}
@@ -24,12 +25,16 @@ title: Niels Hoffmann
           <img class="project__image" src="{{site.baseurl}}/assets/{{project.image}}" width="300px" alt="Image of {{project.title}}">
         {% endif %}
         {% if project.vimeo_video_id %}
-          <iframe src="https://player.vimeo.com/video/{{project.vimeo_video_id}}?title=0&amp;byline=0&amp;portrait=0" width="300" height="169" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen title="{{project.title}}"></iframe>
+          <a class="video" href="https://vimeo.com/{{project.vimeo_video_id}}" data-vimeo-id="{{project.vimeo_video_id}}" data-title="{{project.title}}" aria-label="Play video: {{project.title}}">
+            <img class="video__poster" src="{{site.baseurl}}/assets/{{project.video_poster}}" width="300" height="169" alt="">
+            <span class="video__controls" aria-hidden="true"><span class="video__play"></span><span class="video__bar"><span class="video__time">{{project.video_duration}}</span></span></span>
+          </a>
+          <small class="video__note">Playing loads the video from Vimeo. <a href="/datenschutz/">Privacy</a></small>
         {% endif %}
       </div>
       <ul class="project__facts">
         <li class="project__fact" >{{ project.type }}</li>
-        <li>{{ project.date | date: "%b %Y" }}</li>
+        <li>{% if project.period %}{{ project.period }}{% else %}{{ project.date | date: "%b %Y" }}{% endif %}</li>
       </ul>
       <p class="project__content">
         {{ project.content | markdownify }}
@@ -37,18 +42,53 @@ title: Niels Hoffmann
       {% if project.external_url %}
         <a href="{{project.external_url}}" class="project__external-button">View project</a>
       {% endif %}
+      {% if project.links %}
+        <ul class="project__links">
+          {% for link in project.links %}
+            <li><a href="{{link.url}}">{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
     </article>
   {% endfor %}
+
+  <h3>Archive</h3>
+  <ul class="content__link-list">
+  {% for project in projects %}
+    {% if project.archived %}
+    <li class="content__link-list-element">
+      <span class="content__date">{{ project.date | date: "%b %Y" }}</span>
+      <strong>{{ project.title }}</strong>: {{ project.summary }}
+    </li>
+    {% endif %}
+  {% endfor %}
+  </ul>
 </section>
 
 <section class="content__section" id="posts">
   <h2>Posts</h2>
   <ul class="content__link-list">
   {% for post in site.posts %}
+    {% assign year = post.date | date: "%Y" | plus: 0 %}
+    {% if year >= 2020 %}
     <li class="content__link-list-element">
       <span class="content__date">{{ post.date | date_to_string }}</span>
       <a href="{{ post.url }}">{{ post.title }}</a>
     </li>
+    {% endif %}
+  {% endfor %}
+  </ul>
+
+  <h3>Archive</h3>
+  <ul class="content__link-list">
+  {% for post in site.posts %}
+    {% assign year = post.date | date: "%Y" | plus: 0 %}
+    {% if year < 2020 %}
+    <li class="content__link-list-element">
+      <span class="content__date">{{ post.date | date_to_string }}</span>
+      <a href="{{ post.url }}">{{ post.title }}</a>
+    </li>
+    {% endif %}
   {% endfor %}
   </ul>
 </section>
@@ -57,8 +97,25 @@ title: Niels Hoffmann
   <h2>Contact</h2>
   <p>Don't hesitate to send me an email at <a href="mailto:niels@zentralmaschine.net"  title="Write an email!">niels@zentralmaschine.net</a>.</p>
   <p>Take a look at <a href="{{site.baseurl}}/assets/Niels_Hoffmann_CV.pdf">my CV</a>. You can also find me on
-  <a href="https://twitter.com/zentralmaschine" title="Follow on twitter">Twitter</a>,
   <a href="https://github.com/nhoffmann" title="Github">Github</a> or
   <a href="https://www.linkedin.com/in/nielsphoffmann" title="LinkedIn">LinkedIn</a>.
   </p>
 </section>
+
+<script>
+  // Load the Vimeo player only after a click, so that no data goes to Vimeo before.
+  document.querySelectorAll('.video').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      var player = document.createElement('iframe');
+      player.src = 'https://player.vimeo.com/video/' + link.dataset.vimeoId + '?title=0&byline=0&portrait=0&autoplay=1&dnt=1';
+      player.title = link.dataset.title;
+      player.className = 'video__player';
+      player.allow = 'autoplay; fullscreen; picture-in-picture';
+      player.allowFullscreen = true;
+      link.replaceWith(player);
+      player.focus();
+    });
+  });
+</script>
