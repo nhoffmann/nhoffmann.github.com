@@ -66,7 +66,8 @@ title: Niels Hoffmann
   {% endfor %}
   </ul>
 
-  <h3>Archive</h3>
+  <details class="content__archive">
+  <summary>Older posts</summary>
   <ul class="content__link-list">
   {% for post in site.posts %}
     {% assign year = post.date | date: "%Y" | plus: 0 %}
@@ -78,6 +79,7 @@ title: Niels Hoffmann
     {% endif %}
   {% endfor %}
   </ul>
+  </details>
 </section>
 
 <section class="content__section" id="contact">
