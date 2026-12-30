@@ -8,6 +8,7 @@
     <meta name="description" content="Portfolio of Niels Hoffmann. Software developer, ex CTO, cofounder of ASK HELMUT and digital toy builder with YATATOY.">
     <meta name="viewport" content="width=device-width">
     <link rel="stylesheet" href="/css/style.css">
+    {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   </head>
   <body>
     <div class="site">
@@ -38,7 +39,7 @@
         {{ content }}
       </div>
       <footer>
-        <a href="/">zentralmaschine.net</a>
+        <a href="/">zentralmaschine.net</a> · <a href="/impressum/">Impressum</a>
       </footer>
     </div>
     <script data-goatcounter="https://zentralmaschine.goatcounter.com/count"
