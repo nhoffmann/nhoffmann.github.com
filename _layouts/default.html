@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    {% if page.layout == "post" %}{% assign page_title = page.title | append: " · Niels Hoffmann" %}{% assign page_description = page.excerpt | strip_html | normalize_whitespace | truncate: 160 %}{% else %}{% assign page_title = "Niels Hoffmann · Engineering Leader" %}{% assign page_description = "Engineering leader and entrepreneur. Servant leadership, AI tooling and agentic engineering, plus projects and blog posts by Niels Hoffmann." %}{% endif %}
+    {% if page.layout == "post" %}{% assign page_title = page.title | append: " · Niels Hoffmann" %}{% assign page_description = page.excerpt | strip_html | normalize_whitespace | truncate: 160 %}{% elsif page.url != "/" and page.title %}{% assign page_title = page.title | append: " · Niels Hoffmann" %}{% assign page_description = page.title | append: " of zentralmaschine.net" %}{% else %}{% assign page_title = "Niels Hoffmann · Engineering Leader" %}{% assign page_description = "Engineering leader and entrepreneur. Servant leadership, AI tooling and agentic engineering, plus projects and blog posts by Niels Hoffmann." %}{% endif %}
     <title>{{ page_title | escape }}</title>
     <meta name="description" content="{{ page_description | escape }}">
     <link rel="canonical" href="https://www.zentralmaschine.net{{ page.url | replace: 'index.html', '' }}">
