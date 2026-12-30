@@ -15,7 +15,6 @@ title: Niels Hoffmann
 
   {% assign projects = site.projects | sort: "order" %}
   {% for project in projects %}
-    {% if project.archived %}{% continue %}{% endif %}
     <article class="project">
       <h3 class="project__title">
         {{ project.title }}
@@ -51,18 +50,6 @@ title: Niels Hoffmann
       {% endif %}
     </article>
   {% endfor %}
-
-  <h3>Archive</h3>
-  <ul class="content__link-list">
-  {% for project in projects %}
-    {% if project.archived %}
-    <li class="content__link-list-element">
-      <span class="content__date">{{ project.date | date: "%b %Y" }}</span>
-      <strong>{{ project.title }}</strong>: {{ project.summary }}
-    </li>
-    {% endif %}
-  {% endfor %}
-  </ul>
 </section>
 
 <section class="content__section" id="posts">
