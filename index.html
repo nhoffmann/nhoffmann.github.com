@@ -25,7 +25,11 @@ title: Niels Hoffmann
           <img class="project__image" src="{{site.baseurl}}/assets/{{project.image}}" width="300px" alt="Image of {{project.title}}">
         {% endif %}
         {% if project.vimeo_video_id %}
-          <iframe src="https://player.vimeo.com/video/{{project.vimeo_video_id}}?title=0&amp;byline=0&amp;portrait=0" width="300" height="169" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen title="{{project.title}}"></iframe>
+          <a class="video" href="https://vimeo.com/{{project.vimeo_video_id}}" data-vimeo-id="{{project.vimeo_video_id}}" data-title="{{project.title}}" aria-label="Play video: {{project.title}}">
+            <img class="video__poster" src="{{site.baseurl}}/assets/{{project.video_poster}}" width="300" height="169" alt="">
+            <span class="video__controls" aria-hidden="true"><span class="video__play"></span><span class="video__bar"><span class="video__time">{{project.video_duration}}</span></span></span>
+          </a>
+          <small class="video__note">Playing loads the video from Vimeo. <a href="/datenschutz/">Privacy</a></small>
         {% endif %}
       </div>
       <ul class="project__facts">
@@ -97,3 +101,21 @@ title: Niels Hoffmann
   <a href="https://www.linkedin.com/in/nielsphoffmann" title="LinkedIn">LinkedIn</a>.
   </p>
 </section>
+
+<script>
+  // Load the Vimeo player only after a click, so that no data goes to Vimeo before.
+  document.querySelectorAll('.video').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      var player = document.createElement('iframe');
+      player.src = 'https://player.vimeo.com/video/' + link.dataset.vimeoId + '?title=0&byline=0&portrait=0&autoplay=1&dnt=1';
+      player.title = link.dataset.title;
+      player.className = 'video__player';
+      player.allow = 'autoplay; fullscreen; picture-in-picture';
+      player.allowFullscreen = true;
+      link.replaceWith(player);
+      player.focus();
+    });
+  });
+</script>

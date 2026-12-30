@@ -3,6 +3,8 @@ title: Loopimal
 date: 2015-05-01
 type: iOS app
 vimeo_video_id: 130329584
+video_poster: video-loopimal.jpg
+video_duration: "00:57"
 external_url: https://www.yatatoy.com/loopimal
 order: 3
 ---
